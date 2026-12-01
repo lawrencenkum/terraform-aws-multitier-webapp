@@ -16,7 +16,7 @@ _Diagram coming in Phase 9._
 ## Project status
 - [x] Phase 0 – Secure AWS setup & repository
 - [x] Phase 1 – First Terraform resource (VPC)
-- [ ] Phase 2 – Network (subnets, IGW, routing)
+- [x] Phase 2 – Network (subnets, IGW, routing)
 - [ ] Phase 3 – Variables & outputs
 - [ ] Phase 4 – NAT gateways
 - [ ] Phase 5 – Security groups & IAM
@@ -34,18 +34,22 @@ See [docs/00-setup.md](docs/00-setup.md).
 ## Repository structure
 ```
 .
+├── .github/
+│   └── pull_request_template.md   # pre-fills PR descriptions
 ├── README.md
 ├── versions.tf           # Terraform & provider version pins
 ├── providers.tf          # AWS provider, region, default tags
-├── main.tf               # resources
+├── network.tf            # VPC, subnets, internet gateway, routing
 ├── .terraform.lock.hcl   # exact provider version (committed)
 └── docs/
     ├── 00-setup.md          # account security & tooling
     ├── 01-first-resource.md # first resource lifecycle
+    ├── 02-network.md        # network layer
     ├── decisions.md         # design decisions and trade-offs
     ├── troubleshooting.md   # errors and fixes
     └── images/              # screenshots
 ```
+
 ## How to deploy
 _Coming in Phase 3._
 
@@ -57,7 +61,9 @@ Always run `terraform destroy` after testing.
 See [docs/decisions.md](docs/decisions.md).
 
 ## Lessons learned
-_Updated each phase._
+- Always read the plan summary line; `-/+` means the resource will be replaced.
+- A subnet is public only because of its route to an internet gateway.
+- Manual console changes (drift) are detected by `terraform plan`.
 
 ## Author
 Lawrence Nkum · [GitHub](https://github.com/lawrencenkum)

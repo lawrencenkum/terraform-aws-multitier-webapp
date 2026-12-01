@@ -7,3 +7,6 @@
 
 | 2026-11-18 | Split config into versions.tf, providers.tf, main.tf | One job per file; easier to read and review | Single main.tf |
 | 2026-11-18 | Hard-code values in Phase 1, move to variables in Phase 3 | Learn one concept at a time | Variables from the start |
+
+| 2026-12-01 | Attach IGW via `vpc_id` instead of a separate attachment resource | Same result with one resource less | `aws_internet_gateway_attachment` (reference solution) |
+| 2026-12-01 | Do not declare the `local` route or `depends_on` | AWS creates the local route; references already define the order | Explicit local route and `depends_on` (reference solution) |
