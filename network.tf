@@ -1,5 +1,5 @@
 resource "aws_vpc" "custom_VPC" {
-  cidr_block           = "10.0.0.0/16"
+  cidr_block           = var.vpc_cidr
   enable_dns_support   = true
   enable_dns_hostnames = true
 
@@ -18,8 +18,8 @@ resource "aws_internet_gateway" "igw" {
 
 resource "aws_subnet" "Public_Subnet1" {
   vpc_id                  = aws_vpc.custom_VPC.id
-  cidr_block              = "10.0.10.0/24"
-  availability_zone       = "us-east-1a"
+  cidr_block              = var.public_subnet_cidrs[0]
+  availability_zone       = var.availability_zones[0]
   map_public_ip_on_launch = true
 
   tags = {
@@ -29,8 +29,8 @@ resource "aws_subnet" "Public_Subnet1" {
 
 resource "aws_subnet" "Public_Subnet2" {
   vpc_id                  = aws_vpc.custom_VPC.id
-  cidr_block              = "10.0.20.0/24"
-  availability_zone       = "us-east-1b"
+  cidr_block              = var.public_subnet_cidrs[1]
+  availability_zone       = var.availability_zones[1]
   map_public_ip_on_launch = true
 
   tags = {
@@ -40,8 +40,8 @@ resource "aws_subnet" "Public_Subnet2" {
 
 resource "aws_subnet" "Private_Subnet1" {
   vpc_id            = aws_vpc.custom_VPC.id
-  cidr_block        = "10.0.100.0/24"
-  availability_zone = "us-east-1a"
+  cidr_block        = var.private_subnet_cidrs[0]
+  availability_zone = var.availability_zones[0]
 
 
   tags = {
@@ -51,8 +51,8 @@ resource "aws_subnet" "Private_Subnet1" {
 
 resource "aws_subnet" "Private_Subnet2" {
   vpc_id            = aws_vpc.custom_VPC.id
-  cidr_block        = "10.0.200.0/24"
-  availability_zone = "us-east-1b"
+  cidr_block        = var.private_subnet_cidrs[1]
+  availability_zone = var.availability_zones[1]
 
 
   tags = {
