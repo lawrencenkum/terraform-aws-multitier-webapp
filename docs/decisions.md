@@ -10,3 +10,4 @@
 
 | 2026-12-01 | Attach IGW via `vpc_id` instead of a separate attachment resource | Same result with one resource less | `aws_internet_gateway_attachment` (reference solution) |
 | 2026-12-01 | Do not declare the `local` route or `depends_on` | AWS creates the local route; references already define the order | Explicit local route and `depends_on` (reference solution) |
+| 2026-12-10 | Real values in git-ignored `terraform.tfvars`, committed `terraform.tfvars.example` | Keeps the secret-safe habit; shows others what to fill in | Commit terraform.tfvars directly (no secrets here) |
